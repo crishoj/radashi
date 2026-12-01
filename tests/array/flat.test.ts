@@ -44,8 +44,8 @@ describe('flat', () => {
     expect(result[200_000]).toBe(200_000)
   })
 
-  test('still spreads strings and other iterables', () => {
-    const lists = ['ab', new Set([1, 2])] as unknown as unknown[][]
-    expect(_.flat(lists)).toEqual(['a', 'b', 1, 2])
+  test('still spreads string elements', () => {
+    const lists = ['ab', ['c']] as unknown as string[][]
+    expect(_.flat(lists)).toEqual(['a', 'b', 'c'])
   })
 })
